@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-cyber-gold-decoupling-barbell-quant"
+version = "2.0.0"
+description = "18-claim quantitative verification of AI cyber trust premium, Paper vs Physical Gold decoupling, and 3-axis Barbell allocation (2005-2026)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scipy>=1.12.0",
+    "matplotlib>=3.8.0",
+    "PyYAML>=6.0.1",
+    "tabulate>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
