@@ -40,3 +40,13 @@ jobs:
 
       - name: Run end-to-end pytest suite
         run: pytest -v
+
+      - name: Publish verification summary to Actions tab
+        run: cat outputs/gold_barbell_verification_summary.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload outputs as downloadable artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: gold-cyber-quant-outputs
+          path: outputs/
+          retention-days: 30
