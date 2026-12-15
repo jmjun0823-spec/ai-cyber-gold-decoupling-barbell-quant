@@ -69,9 +69,12 @@ def _chart_1_macro_and_cyber_premium(
         stats_dict["r2_cyber_tail"] * 100.0,
     ]
     bars = ax1.bar(
-        labels_1a, vals_1a, width=0.52,
+        labels_1a,
+        vals_1a,
+        width=0.52,
         color=[PALETTE["slate"], PALETTE["red"], PALETTE["blue"]],
-        edgecolor="#0F172A", linewidth=0.9,
+        edgecolor="#0F172A",
+        linewidth=0.9,
     )
     ax1.set_ylim(0, max(vals_1a) * 1.25)
     ax1.set_ylabel("Explanatory Power R² (%)", fontweight="bold")
@@ -88,8 +91,22 @@ def _chart_1_macro_and_cyber_premium(
 
     x = np.arange(len(bin_labels))
     w = 0.36
-    b1 = ax2.bar(x - w / 2, grouped["pi_cyber_pct"], width=w, color=PALETTE["emerald"], edgecolor="#0F172A", label="System Trust Premium Π_cyber (%)")
-    b2 = ax2.bar(x + w / 2, grouped["delta_cyber_pct"], width=w, color=PALETTE["crimson"], edgecolor="#0F172A", label="Paper ETF Discount Δ_cyber (%)")
+    b1 = ax2.bar(
+        x - w / 2,
+        grouped["pi_cyber_pct"],
+        width=w,
+        color=PALETTE["emerald"],
+        edgecolor="#0F172A",
+        label="System Trust Premium Π_cyber (%)",
+    )
+    b2 = ax2.bar(
+        x + w / 2,
+        grouped["delta_cyber_pct"],
+        width=w,
+        color=PALETTE["crimson"],
+        edgecolor="#0F172A",
+        label="Paper ETF Discount Δ_cyber (%)",
+    )
     ax2.axhline(0, color="#0F172A", linewidth=1.0)
     ax2.set_xticks(x)
     ax2.set_xticklabels(bin_labels)
@@ -101,12 +118,39 @@ def _chart_1_macro_and_cyber_premium(
 
     for b in b1:
         h = b.get_height()
-        ax2.text(b.get_x() + b.get_width() / 2, h + 0.18, f"+{h:.2f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        lbl = "0.00%" if abs(h) < 0.005 else f"+{h:.2f}%"
+        ax2.text(
+            b.get_x() + b.get_width() / 2 - 0.02,
+            h + 0.18,
+            lbl,
+            ha="center",
+            va="bottom",
+            fontsize=8.3,
+            fontweight="bold",
+        )
     for b in b2:
         h = b.get_height()
-        offset = -0.22 if h < 0 else 0.15
-        va = "top" if h < 0 else "bottom"
-        ax2.text(b.get_x() + b.get_width() / 2, h + offset, f"{h:+.2f}%", ha="center", va=va, fontsize=8.5, fontweight="bold")
+        lbl = "0.00%" if abs(h) < 0.005 else f"{h:+.2f}%"
+        if h <= 0.05:
+            ax2.text(
+                b.get_x() + b.get_width() / 2 + 0.02,
+                min(h, 0.0) - 0.22,
+                lbl,
+                ha="center",
+                va="top",
+                fontsize=8.3,
+                fontweight="bold",
+            )
+        else:
+            ax2.text(
+                b.get_x() + b.get_width() / 2 + 0.02,
+                h + 0.18,
+                lbl,
+                ha="center",
+                va="bottom",
+                fontsize=8.3,
+                fontweight="bold",
+            )
 
     fig.tight_layout()
     fig.savefig(output_dir / "chart_1_macro_regime_and_cyber_premium_2005_2026.png")
@@ -118,7 +162,12 @@ def _chart_2_microstructure_and_h0_rejection(
 ) -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 5.6), dpi=300)
 
-    stages = ["Stage 1:\nLP Spread\n(x10 bp)", "Stage 1:\nAP Unfilled\nGap (%/10)", "Stage 2:\nETF NAV\nDiscount (%)", "Stage 3:\nPhysical\nPremium (%)"]
+    stages = [
+        "Stage 1:\nLP Spread\n(x10 bp)",
+        "Stage 1:\nAP Unfilled\nGap (%/10)",
+        "Stage 2:\nETF NAV\nDiscount (%)",
+        "Stage 3:\nPhysical\nPremium (%)",
+    ]
     norm_vals = [
         stats_dict["lp_norm"] / 10.0,
         (100.0 - stats_dict["ap_norm"]) / 10.0,
@@ -159,9 +208,12 @@ def _chart_2_microstructure_and_h0_rejection(
         float(panel.loc[tail_mask, "phys_gold_ret"].mean() * 100.0),
     ]
     bars2 = ax2.bar(
-        labels_2b, vals_2b, width=0.52,
+        labels_2b,
+        vals_2b,
+        width=0.52,
         color=[PALETTE["blue"], PALETTE["red"], PALETTE["crimson"], PALETTE["emerald"]],
-        edgecolor="#0F172A", linewidth=0.9,
+        edgecolor="#0F172A",
+        linewidth=0.9,
     )
     ax2.axhline(0, color="#0F172A", linewidth=1.0)
     ax2.set_ylabel("Correlation (r) / Daily Return (%)", fontweight="bold")
@@ -186,8 +238,24 @@ def _chart_3_flows_and_friction_amortization(
     annual = panel.copy()
     annual["year"] = annual["date"].dt.year
     yr_grp = annual.groupby("year")[["cb_repatriation_idx", "allocated_pref_ratio"]].mean()
-    ax1.plot(yr_grp.index, yr_grp["cb_repatriation_idx"] * 100, color=PALETTE["navy"], linewidth=2.4, marker="o", markersize=4, label="Central Bank Repatriation Index")
-    ax1.plot(yr_grp.index, yr_grp["allocated_pref_ratio"] * 100, color=PALETTE["emerald"], linewidth=2.4, marker="s", markersize=4, label="Institutional Allocated Account Pref (%)")
+    ax1.plot(
+        yr_grp.index,
+        yr_grp["cb_repatriation_idx"] * 100,
+        color=PALETTE["navy"],
+        linewidth=2.4,
+        marker="o",
+        markersize=4,
+        label="Central Bank Repatriation Index",
+    )
+    ax1.plot(
+        yr_grp.index,
+        yr_grp["allocated_pref_ratio"] * 100,
+        color=PALETTE["emerald"],
+        linewidth=2.4,
+        marker="s",
+        markersize=4,
+        label="Institutional Allocated Account Pref (%)",
+    )
     ax1.axvline(2020, color=PALETTE["red"], linestyle="--", linewidth=1.1, alpha=0.8)
     ax1.text(2020.2, 42, "Post-2020 Geopolitical &\nAI Cyber Acceleration", color=PALETTE["red"], fontsize=8.5, fontweight="bold")
     ax1.set_xlabel("Year", fontweight="bold")
