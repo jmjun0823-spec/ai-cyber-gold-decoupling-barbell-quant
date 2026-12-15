@@ -1,0 +1,42 @@
+name: Quant Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-quant-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4.1"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Python pipeline (Step 1)
+        run: python -m src.pipeline_workflow --output-dir outputs
+
+      - name: Run R independent cross-validation (Step 2)
+        run: Rscript r_analytics/gold_barbell_cross_validation.R outputs/mc_gold_cyber_stress_paths.csv outputs/gold_barbell_r_summary.txt
+
+      - name: Integrate R summary & audit verification report (Step 3)
+        run: python -m src.pipeline_workflow --output-dir outputs --r-summary outputs/gold_barbell_r_summary.txt
+
+      - name: Run end-to-end pytest suite
+        run: pytest -v
