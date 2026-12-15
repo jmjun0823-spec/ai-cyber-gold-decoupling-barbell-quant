@@ -121,8 +121,9 @@ def run_barbell_backtest(
         "static_barbell_sharpe": m_static["sharpe_ratio"],
         "dislocation_alpha_bp_yr": round((m_barbell["cagr_pct"] - m_static["cagr_pct"]) * 100.0, 1),
         "dislocation_deploy_days": int((w_dip_etf > 0).sum()),
-        "forced_liq_days_2x": int(np.sum(lev2x_r < -0.05)),
-        "forced_liq_days_barbell": int(np.sum(s6 < -0.05)),
+        # 초기 매수일(0일차) 일시 마찰비용을 제외하고 실제 운용일([1:]) 기준 극단 손실 집계
+        "forced_liq_days_2x": int(np.sum(lev2x_r[1:] < -0.05)),
+        "forced_liq_days_barbell": int(np.sum(s6[1:] < -0.05)),
     }
 
     return pd.DataFrame(rows), returns_df, buffer_diagnostics
