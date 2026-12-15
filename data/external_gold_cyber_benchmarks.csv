@@ -1,0 +1,12 @@
+metric_id,category,regime,benchmark_value,unit,description
+BM01,macro_sensitivity,normal_regime,-0.55,corr,TIPS 10Y real yield vs gold return inverse correlation
+BM02,macro_sensitivity,normal_regime,-0.42,corr,DXY dollar index vs gold return inverse correlation
+BM03,macro_sensitivity,normal_regime,0.28,corr,Breakeven inflation expectation vs gold positive hedge correlation
+BM04,microstructure,normal_regime,3.20,bp,Normal LP/AP bid-ask spread on physical-backed gold ETF
+BM05,microstructure,cyber_tail,48.00,bp,Stress LP/AP bid-ask spread widening during ledger/clearing shock
+BM06,microstructure,cyber_tail,-2.10,pct,ETF market price discount to NAV under paper sell-off
+BM07,microstructure,cyber_tail,3.30,pct,Offline physical gold bar supply squeeze premium
+BM08,friction_cost,physical_entry,15.00,pct,Offline physical gold bar upfront friction (10% VAT + 5% spread)
+BM09,friction_cost,krx_spot_entry,0.15,pct,KRX Gold Spot exchange trading cost (VAT exempt on-exchange)
+BM10,global_flow,central_bank,1050.0,tons_yr,Structural central bank annual net physical gold purchases
+BM11,portfolio,barbell_allocation,45_35_20,pct_split,Tactical KRX/ETF 45% + Physical Core 35% + Cash/T-Bill Buffer 20%
