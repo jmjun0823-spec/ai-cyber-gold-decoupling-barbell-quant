@@ -1,0 +1,30 @@
+study:
+  title: "AI 해킹 공포와 실물 금 회귀: 디지털 신뢰 프리미엄·디커플링·바벨 전략 18대 명제 전수 정량 검증 (2005 ~ 2026)"
+  start_date: "2005-01-03"
+  end_date: "2026-12-14"
+  freq: "B"
+  random_seed: 42
+  mc_paths: 2000
+  r_cross_val_tolerance_pctp: 0.005
+
+macro_and_cyber:
+  cyber_tail_z_threshold: 1.65          # 상위 ~5% AI 사이버 테일 임계치
+  intermediary_chain_nodes: 6           # 투자자->증권사->거래소->예탁원->운용사->수탁은행
+  node_tail_failure_prob: 0.045         # 극단 위기 시 단일 디지털 노드 장애 확률
+  risk_free_annual: 0.030               # 단기 국채/현금성 버퍼 연수익률 (3.0%)
+
+friction_and_costs:
+  physical_vat_rate: 0.10               # 실물 골드바 부가가치세 10%
+  physical_spread_rate: 0.05            # 세공·유통 스프레드 5% (총 초기 마찰비용 15%)
+  krx_spot_fee_rate: 0.0015             # KRX 금현물 장내 거래수수료 (부가세 면제)
+  paper_etf_expense_annual: 0.0040      # 글로벌 금 ETF 연보수 40bp
+  allocated_fee_annual: 0.0015          # 기관 할당 계좌(Allocated Account) 보관료 15bp
+  lev2x_financing_drag_daily: 0.00018   # 2x 레버리지 일간 조달/추적 비용
+
+barbell_weights:
+  tactical_krx_base: 0.45               # 1축: 전술적 매크로 대응 축 (KRX 금현물/ETF)
+  physical_core_fixed: 0.35             # 2축: 테일 리스크 방어 코어 축 (오프라인 실물 골드바)
+  cash_buffer_base: 0.20                # 3축: 유동성 버퍼 (현금성·단기 국채)
+  dislocation_deploy_weight: 0.15       # 괴리율 확대->정상화 구간 저가 매수 투입 비중
+  dislocation_entry_discount_pct: -1.20 # 저가 매수 진입 임계치 (NAV 대비 할인율 %)
+  dislocation_exit_discount_pct: -0.15  # 괴리 정상화 청산 임계치 (히스테리시스)
